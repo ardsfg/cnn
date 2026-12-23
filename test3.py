@@ -1,14 +1,27 @@
+import boardclaude as bc
+import parsedata
+import os
+
+
+directory = os.fsencode("/Users/ray/cnn/9d")
+pd = parsedata.parseData(directory)
+
+import numpy as np
+import board
+import os
 import tensorflow as tf
-cifar = tf.keras.datasets.cifar100
-(x_train, y_train), (x_test, y_test) = cifar.load_data()
-model = tf.keras.applications.ResNet50(
-  include_top=True,
-  weights=None,
-  input_shape=(32, 32, 3),
-  classes=100,)
+import parsedata
+import boardclaude as bc
+import model
+from tqdm import tqdm
 
-loss_fn = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=False)
+directory = os.fsencode("/Users/ray/cnn/9d")
 
-model.compile(optimizer="adam", loss=loss_fn, metrics=["accuracy"])
+pd = parsedata.parseData(directory)
+pd.parseAll()
+# pd.shuffle()
+print(tf.config.list_physical_devices('GPU'))
+print(len(tf.config.list_physical_devices('GPU')) > 0)
 
-model.fit(x_train, y_train, epochs=5, batch_size=64)
+for i in pd.data:
+    print(i[0])

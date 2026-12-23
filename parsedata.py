@@ -115,7 +115,7 @@ class parseData(object):
         for file in os.listdir(self.directory):
             if(i == 1000):
                 break
-            print(i)
+            # print(i)
             file = file.decode("utf-8")
             file = "/Users/ray/cnn/9d/" + file
             l = self.getList2(file)

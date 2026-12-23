@@ -7,48 +7,44 @@ import tensorflow as tf
 import random
 
 
-# directory = os.fsencode("/Users/ray/cnn/data_test_folder")
+directory = os.fsencode("/Users/ray/cnn/data_test_folder")
 
-# pd = parsedata.parseData(directory)
-# pd.parseAll()
-# pd.shuffle()
+pd = parsedata.parseData(directory)
+pd.parseAll()
+pd.shuffle()
 
-
-
-directory = os.fsencode("/Users/ray/cnn/9d")
-
-# def getList2(file):
-#     f = open(file, 'r', errors = 'ignore')
-#     s = f.read()
-#     a = s.split("RE[")
-#     del a[0]
-#     s = a[0]
-#     if(s[0] == 'W'):
-#         result = -1
-#     else:
-#         result = 1
-#     a = s.split("[")
-#     moves = []
-#     for i in range(4, len(a)):
-#         st = a[i][:2]
-#         row = ord(st[0]) - 97
-#         col = ord(st[1]) - 97
-#         moves.append([row, col])
-#     return moves
+def getList2(file):
+    f = open(file, 'r', errors = 'ignore')
+    s = f.read()
+    a = s.split("RE[")
+    del a[0]
+    s = a[0]
+    if(s[0] == 'W'):
+        result = -1
+    else:
+        result = 1
+    a = s.split("[")
+    moves = []
+    for i in range(4, len(a)):
+        st = a[i][:2]
+        row = ord(st[0]) - 97
+        col = ord(st[1]) - 97
+        moves.append([row, col])
+    return moves
 
 # i = 0
 
-# for file in os.listdir(directory): # 16161 files
-#     file = file.decode("utf-8")
-#     file = "/Users/ray/cnn/9d/" + file
-#     i+=1
-#     print(file)
-#     print(i)
-#     l = getList2(file)
-#     b = board.board(19, 1)
-#     ctr = 1
-#     for move in l:
-#         b.move(move)
+for file in os.listdir(directory): # 16161 files
+    file = file.decode("utf-8")
+    file = "/Users/ray/cnn/9d/" + file
+    i+=1
+    print(file)
+    print(i)
+    l = getList2(file)
+    b = board.board(19, 1)
+    ctr = 1
+    for move in l:
+        b.move(move)
     
 
 

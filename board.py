@@ -1,7 +1,7 @@
 import numpy as np
 import math
 
-class board(object):
+class boardclaude(object):
     def __init__( self, boardSize, result) :
         self.result = result
         self.boardSize = boardSize
@@ -11,7 +11,6 @@ class board(object):
         self.board =  [[0 for x in range(boardSize)] for y in range(boardSize)] # state of board
         self.history = [None, None, None] # short history
         self.groupLiberty = [[set() for x in range(boardSize)] for y in range(boardSize)]
-        self.neighbor = [[set() for x in range(boardSize)] for y in range(boardSize)]
         self.group = [[[] for x in range(boardSize)] for y in range(boardSize)] # only track for sink
         self.color = 1
         self.last_capture = 0
@@ -160,9 +159,14 @@ class board(object):
         if(col < self.boardSize-1 and self.board[row][col] == self.board[row][col+1]):
             self.join([row,col], [row, col+1]) #correct
 
+
+        update = set()
         color = self.board[row][col]
         if(row > 0 and len(self.groupLiberty[row-1][col]) == 0):
-            for stone in self.group[self.head[self.boardSize*(row-1) + col]]:
+            for stone in self.group[self.head[row-1][col][0]][self.head[row-1][col][1]]:
+                
+
+
                 self.board[math.floor(stone / self.boardSize)][stone % self.boardSize] = 0
                 if(self.color == 1):
                     self.boardWhite[math.floor(stone / self.boardSize)][stone % self.boardSize] = 0
